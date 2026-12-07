@@ -744,6 +744,14 @@
             <xs:element name="tmpParc" minOccurs="0" type="TS_tmpParc" />
             <xs:element name="horNoturno" minOccurs="0" type="TS_horNoturno" />
             <xs:element name="dscJorn" minOccurs="0" type="TS_dscJorn" />
+            <xs:element name="indAutAmpJor" minOccurs="0" type="TS_indAutAmpJor" />
+            <xs:element name="indAutHorFlex" minOccurs="0" type="TS_indAutHorFlex" />
+            <xs:element name="indAutCompDSR" minOccurs="0" type="TS_indAutCompDSR" />
+            <xs:element name="indAutRedIntra" minOccurs="0" type="TS_indAutRedIntra" />
+            <xs:element name="indAutAmpIntra" minOccurs="0" type="TS_indAutAmpIntra" />
+            <xs:element name="indAutFracIntra" minOccurs="0" type="TS_indAutFracIntra" />
+            <xs:element name="indAut12x36" minOccurs="0" type="TS_indAut12x36" />
+            <xs:element name="indAutAmpTIR" minOccurs="0" type="TS_indAutAmpTIR" />
         </xs:sequence>
     </xs:complexType>
 
@@ -798,6 +806,19 @@
                     <xs:documentation>b) não preencher se {tpJornada}(./tpJornada) = [2, 11] ou se ({tpJornada}(./tpJornada) = [12] e o grupo {escala}(./escala) for informado).</xs:documentation>
                 </xs:annotation>
             </xs:element>
+            <xs:element name="indAutAmpJor" minOccurs="0" type="TS_indAutAmpJor">
+                <xs:annotation>
+                    <xs:documentation>Informar o código indicativo de existência de acordo autorizando ampliação da jornada diária durante o período de transição da EC 141/2026.</xs:documentation>
+                    <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {qtdHrsSem}(./qtdHrsSem) > [40] e se {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2027-XX-XX] e anterior a [2027-12-16].</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="indAutHorFlex" minOccurs="0" type="TS_indAutHorFlex" />
+            <xs:element name="indAutCompDSR" minOccurs="0" type="TS_indAutCompDSR" />
+            <xs:element name="indAutRedIntra" minOccurs="0" type="TS_indAutRedIntra" />
+            <xs:element name="indAutAmpIntra" minOccurs="0" type="TS_indAutAmpIntra" />
+            <xs:element name="indAutFracIntra" minOccurs="0" type="TS_indAutFracIntra" />
+            <xs:element name="indAut12x36" minOccurs="0" type="TS_indAut12x36" />
+            <xs:element name="indAutAmpTIR" minOccurs="0" type="TS_indAutAmpTIR" />
         </xs:sequence>
     </xs:complexType>
 
@@ -4127,6 +4148,124 @@
             <xs:documentation>b) não preencher se {tpJornada}(./tpJornada) = [2, 11] ou se ({tpJornada}(./tpJornada) = [12] e o grupo {escala}(./escala) for informado).</xs:documentation>
         </xs:annotation>
         <xs:restriction base="TS_texto_999" />
+    </xs:simpleType>
+
+    <!-- Valores dos campos {indAutAmpJor}, {indAutHorFlex}, {indAutCompDSR}, {indAutRedIntra}, {indAutAmpIntra}, {indAutFracIntra}, {indAut12x36} e {indAutAmpTIR} -->
+
+    <xs:simpleType name="TS_codJornada">
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="0">
+                <xs:annotation>
+                    <xs:documentation>Norma legal ou decisão judicial</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>Acordo Coletivo de Trabalho</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Convenção Coletiva de Trabalho</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Acordo individual escrito</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="4">
+                <xs:annotation>
+                    <xs:documentation>Acordo individual verbal ou tácito</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="9">
+                <xs:annotation>
+                    <xs:documentation>Inexistente</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {indAutAmpJor} -->
+
+    <xs:simpleType name="TS_indAutAmpJor">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização de ampliação da jornada diária durante o período de transição da EC 141/2026.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {qtdHrsSem}(./qtdHrsSem) > [40] e se {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm), {sucessaoVinc/dtTransf}(2200_vinculo_sucessaoVinc_dtTransf), {transfDom/dtTransf}(2200_vinculo_transfDom_dtTransf) ou {dtAltCPF}(2200_vinculo_mudancaCPF_dtAltCPF) (maior data entre elas) for igual ou posterior a [2027-XX-XX] e anterior a [2027-12-16].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+
+    <!-- Campo {indAutHorFlex} -->
+
+    <xs:simpleType name="TS_indAutHorFlex">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização de adoção de horário flexível.</xs:documentation>
+            <xs:documentation>O preenchimento do campo é obrigatório se o trabalhador tiver horário flexível. Não informar nos demais casos.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+    
+    <!-- Campo {indAutCompDSR} -->
+
+    <xs:simpleType name="TS_indAutCompDSR">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização de compensação de DSR (Descanso Semanal Remunerado).</xs:documentation>
+            <xs:documentation>O preenchimento do campo é obrigatório se houver compensação de DSR. Não informar nos demais casos.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+
+    <!-- Campo {indAutRedIntra} -->
+
+    <xs:simpleType name="TS_indAutRedIntra">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização de redução do intervalo intrajornada.</xs:documentation>
+            <xs:documentation>O preenchimento do campo é obrigatório se a duração do intervalo for inferior ao mínimo legal. Não informar nos demais casos.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+
+    <!-- Campo {indAutAmpIntra} -->
+
+    <xs:simpleType name="TS_indAutAmpIntra">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização de ampliação do intervalo intrajornada.</xs:documentation>
+            <xs:documentation>O preenchimento do campo é obrigatório se a duração do intervalo for superior ao máximo legal. Não informar nos demais casos.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+
+    <!-- Campo {indAutFracIntra} -->
+
+    <xs:simpleType name="TS_indAutFracIntra">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização do fracionamento do intervalo intrajornada.</xs:documentation>
+            <xs:documentation>O preenchimento do campo é obrigatório se a jornada diária tiver mais de um intervalo intrajornada. Não informar nos demais casos.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+
+    <!-- Campo {indAut12x36} -->
+
+    <xs:simpleType name="TS_indAut12x36">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização de adoção da jornada 12 x 36.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {tpJornada}(./tpJornada) = [2].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+
+    <!-- Campo {indAutAmpTIR} -->
+
+    <xs:simpleType name="TS_indAutAmpTIR">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização de ampliação da jornada diária no Turno Ininterrupto de Revezamento.</xs:documentation>
+            <xs:documentation>O preenchimento do campo é obrigatório quando se tratar de Turno Ininterrupto de Revezamento com jornada diária superior a 6 (seis) horas.</xs:documentation>
+            <xs:documentation>Validação: Não informar se {tpJornada}(./tpJornada) = [2, 9, 11, 12].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
     </xs:simpleType>
 
     <!-- Campo {codMotAfast} -->
