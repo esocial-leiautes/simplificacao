@@ -752,6 +752,12 @@
             <xs:element name="indAutFracIntra" minOccurs="0" type="TS_indAutFracIntra" />
             <xs:element name="indAut12x36" minOccurs="0" type="TS_indAut12x36" />
             <xs:element name="indAutAmpTIR" minOccurs="0" type="TS_indAutAmpTIR" />
+            <xs:element name="infoComp" minOccurs="0" type="T_infoComp">
+                <xs:annotation>
+                    <xs:documentation>Informações de regime de compensação de jornada.</xs:documentation>
+                    <xs:documentation>CONDICAO_GRUPO: O (se {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm), {sucessaoVinc/dtTransf}(2200_vinculo_sucessaoVinc_dtTransf), {transfDom/dtTransf}(2200_vinculo_transfDom_dtTransf) ou {dtAltCPF}(2200_vinculo_mudancaCPF_dtAltCPF) (maior data entre elas) for igual ou posterior a [2027-XX-XX] e se {tpJornada}(../tpJornada) = [7, 9, 11, 12]); N (nos demais casos)</xs:documentation>
+                </xs:annotation>
+            </xs:element>            
         </xs:sequence>
     </xs:complexType>
 
@@ -819,6 +825,23 @@
             <xs:element name="indAutFracIntra" minOccurs="0" type="TS_indAutFracIntra" />
             <xs:element name="indAut12x36" minOccurs="0" type="TS_indAut12x36" />
             <xs:element name="indAutAmpTIR" minOccurs="0" type="TS_indAutAmpTIR" />
+            <xs:element name="infoComp" minOccurs="0" type="T_infoComp">
+                <xs:annotation>
+                    <xs:documentation>Informações de regime de compensação de jornada.</xs:documentation>
+                    <xs:documentation>CONDICAO_GRUPO: O (se {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2027-XX-XX] e se {tpJornada}(../tpJornada) = [7, 9, 11, 12]); N (nos demais casos)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Grupo {infoComp} -->
+
+    <xs:complexType name="T_infoComp">
+        <xs:sequence>
+            <xs:element name="compJorn" type="TS_compJorn" />
+            <xs:element name="perDurComp" minOccurs="0" type="TS_perDurComp" />
+            <xs:element name="tpCompJorn" minOccurs="0" type="TS_tpCompJorn" />
+            <xs:element name="indAutComp" minOccurs="0" type="TS_indAutComp" />
         </xs:sequence>
     </xs:complexType>
 
@@ -4264,6 +4287,92 @@
             <xs:documentation>Informar o código indicativo de existência de autorização de ampliação da jornada diária no Turno Ininterrupto de Revezamento.</xs:documentation>
             <xs:documentation>O preenchimento do campo é obrigatório quando se tratar de Turno Ininterrupto de Revezamento com jornada diária superior a 6 (seis) horas.</xs:documentation>
             <xs:documentation>Validação: Não informar se {tpJornada}(./tpJornada) = [2, 9, 11, 12].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+
+    <!-- Campo {compJorn} -->
+
+    <xs:simpleType name="TS_compJorn">
+        <xs:annotation>
+            <xs:documentation>Preencher com o código indicativo de existência de regime de compensação de jornada.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>Semanal</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Mensal (mês civil)</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Semestral</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="4">
+                <xs:annotation>
+                    <xs:documentation>Anual</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="5">
+                <xs:annotation>
+                    <xs:documentation>Outro</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="6">
+                <xs:annotation>
+                    <xs:documentation>Não há regime de compensação</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {perDurComp} -->
+
+    <xs:simpleType name="TS_perDurComp">
+        <xs:annotation>
+            <xs:documentation>Informar a quantidade de meses em que deve ocorrer a compensação.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {compJorn}(./compJorn) = [9].</xs:documentation>
+            <xs:documentation>Se informado, deve ser maior que 0 (zero).</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:decimal">
+            <xs:totalDigits value="3" />
+            <xs:fractionDigits value="1" />
+            <xs:minExclusive value="0" />
+        </xs:restriction>    
+    </xs:simpleType>
+
+    <!-- Campo {tpCompJorn} -->
+
+    <xs:simpleType name="TS_tpCompJorn">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo do tipo de regime de compensação.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório se {compJorn}(./compJorn) = [3, 4, 9]. Não preencher se {compJorn}(./compJorn) = [6].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>Termo inicial fixo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Termo inicial móvel</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {indAutComp} -->
+
+    <xs:simpleType name="TS_indAutComp">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo de existência de autorização do regime de compensação de jornada.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório se {compJorn}(./compJorn) = [3, 4, 9]. Não preencher se {compJorn}(./compJorn) = [6].</xs:documentation>
         </xs:annotation>
         <xs:restriction base="TS_codJornada" />
     </xs:simpleType>
