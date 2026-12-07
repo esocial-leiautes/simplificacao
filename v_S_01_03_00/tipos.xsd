@@ -757,7 +757,13 @@
                     <xs:documentation>Informações de regime de compensação de jornada.</xs:documentation>
                     <xs:documentation>CONDICAO_GRUPO: O (se {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm), {sucessaoVinc/dtTransf}(2200_vinculo_sucessaoVinc_dtTransf), {transfDom/dtTransf}(2200_vinculo_transfDom_dtTransf) ou {dtAltCPF}(2200_vinculo_mudancaCPF_dtAltCPF) (maior data entre elas) for igual ou posterior a [2027-XX-XX] e se {tpJornada}(../tpJornada) = [7, 9, 11, 12]); N (nos demais casos)</xs:documentation>
                 </xs:annotation>
-            </xs:element>            
+            </xs:element>
+            <xs:element name="horarios" minOccurs="0" type="T_horarios">
+                <xs:annotation>
+                    <xs:documentation>Informações dos dias e do horário diário de trabalho.</xs:documentation>
+                    <xs:documentation>CONDICAO_GRUPO: O (se {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm), {sucessaoVinc/dtTransf}(2200_vinculo_sucessaoVinc_dtTransf), {transfDom/dtTransf}(2200_vinculo_transfDom_dtTransf) ou {dtAltCPF}(2200_vinculo_mudancaCPF_dtAltCPF) (maior data entre elas) for igual ou posterior a [2027-XX-XX] e se {tpJornada}(../tpJornada) = [2, 11, 12]); OC (se {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm), {sucessaoVinc/dtTransf}(2200_vinculo_sucessaoVinc_dtTransf), {transfDom/dtTransf}(2200_vinculo_transfDom_dtTransf) ou {dtAltCPF}(2200_vinculo_mudancaCPF_dtAltCPF) (maior data entre elas) for igual ou posterior a [2027-XX-XX] e se {tpJornada}(../tpJornada) = [7, 9]); N (nos demais casos)</xs:documentation>
+                </xs:annotation>
+            </xs:element>
         </xs:sequence>
     </xs:complexType>
 
@@ -831,6 +837,12 @@
                     <xs:documentation>CONDICAO_GRUPO: O (se {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2027-XX-XX] e se {tpJornada}(../tpJornada) = [7, 9, 11, 12]); N (nos demais casos)</xs:documentation>
                 </xs:annotation>
             </xs:element>
+            <xs:element name="horarios" minOccurs="0" type="T_horarios">
+                <xs:annotation>
+                    <xs:documentation>Informações dos dias e do horário diário de trabalho.</xs:documentation>
+                    <xs:documentation>CONDICAO_GRUPO: O (se {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2027-XX-XX] e se {tpJornada}(../tpJornada) = [2, 11, 12]); OC (se {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2027-XX-XX] e se {tpJornada}(../tpJornada) = [7, 9]); N (nos demais casos)</xs:documentation>
+                </xs:annotation>
+            </xs:element>            
         </xs:sequence>
     </xs:complexType>
 
@@ -842,6 +854,81 @@
             <xs:element name="perDurComp" minOccurs="0" type="TS_perDurComp" />
             <xs:element name="tpCompJorn" minOccurs="0" type="TS_tpCompJorn" />
             <xs:element name="indAutComp" minOccurs="0" type="TS_indAutComp" />
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Grupo {horarios} -->
+
+    <xs:complexType name="T_horarios">
+        <xs:sequence>
+            <xs:element name="dias" minOccurs="1" maxOccurs="7">
+                <xs:annotation>
+                    <xs:documentation>Dia de trabalho.</xs:documentation>
+                    <xs:documentation>Validação: Se houver informação com o campo {dia}(./dia) = [1], não pode haver preenchimento de outro {dia}(./dia).</xs:documentation>
+                    <xs:documentation>CHAVE_GRUPO: {dia}</xs:documentation>
+                    <xs:documentation>CONDICAO_GRUPO: O</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="dia" type="TS_diaSemana"/>
+                        <xs:element name="horario" maxOccurs="4" type="T_horario">
+                            <xs:annotation>
+                                <xs:documentation>Informações do horário diário de trabalho.</xs:documentation>
+                                <xs:documentation>Validação: Somente é permitida mais de uma ocorrência para este grupo se {tpJornada}(../../../tpJornada) = [7].</xs:documentation>
+                                <xs:documentation>CHAVE_GRUPO: {durJornada}, {hrEntrada}, {hrSaida}</xs:documentation>
+                                <xs:documentation>CONDICAO_GRUPO: O</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
+        </xs:sequence>
+    </xs:complexType>
+
+    <!-- Grupo {horario} -->
+
+    <xs:complexType name="T_horario">
+        <xs:sequence>
+            <xs:element name="horFlex" minOccurs="0" type="TS_sim">
+                <xs:annotation>
+                    <xs:documentation>Indicativo de adoção de horário flexível.</xs:documentation>
+                    <xs:documentation>Validação: O campo somente pode ser preenchido se {indAutHorFlex}(../../../indAutHorFlex) for informado.</xs:documentation>
+                </xs:annotation>
+            </xs:element>
+            <xs:element name="durJornada" minOccurs="0" type="TS_durJornada" />
+            <xs:element name="hrEntrada" minOccurs="0" type="TS_hrEntrada" />
+            <xs:element name="hrSaida" minOccurs="0" type="TS_hrSaida" />
+            <xs:element name="intervalos" minOccurs="0">
+                <xs:annotation>
+                    <xs:documentation>Informações sobre os intervalos intrajornada.</xs:documentation>
+                    <xs:documentation>CONDICAO_GRUPO: OC</xs:documentation>
+                </xs:annotation>
+                <xs:complexType>
+                    <xs:sequence>
+                        <xs:element name="tpInterv" type="TS_tpInterv" />
+                        <xs:element name="preAssIntra" minOccurs="0" type="TS_sim">
+                            <xs:annotation>
+                                <xs:documentation>Indicativo de pré-assinalação do intervalo intrajornada.</xs:documentation>
+                                <xs:documentation>Preenchimento obrigatório se a empresa é obrigada a adotar controle de ponto e não se tratar de ponto por exceção.</xs:documentation>
+                            </xs:annotation>
+                        </xs:element>
+                        <xs:element name="intervalo" minOccurs="1" maxOccurs="9">
+                            <xs:annotation>
+                                <xs:documentation>Horário de início, quantidade e duração do intervalo intrajornada.</xs:documentation>
+                                <xs:documentation>CHAVE_GRUPO: {iniInterv}, {qtdInterv}, {durInterv}</xs:documentation>
+                                <xs:documentation>CONDICAO_GRUPO: O</xs:documentation>
+                            </xs:annotation>
+                            <xs:complexType>
+                                <xs:sequence>
+                                    <xs:element name="iniInterv" minOccurs="0" type="TS_iniInterv" />
+                                    <xs:element name="qtdInterv" minOccurs="0" type="TS_qtdInterv" />
+                                    <xs:element name="durInterv" type="TS_durInterv" />
+                                </xs:sequence>
+                            </xs:complexType>
+                        </xs:element>
+                    </xs:sequence>
+                </xs:complexType>
+            </xs:element>
         </xs:sequence>
     </xs:complexType>
 
@@ -4375,6 +4462,155 @@
             <xs:documentation>Validação: Preenchimento obrigatório se {compJorn}(./compJorn) = [3, 4, 9]. Não preencher se {compJorn}(./compJorn) = [6].</xs:documentation>
         </xs:annotation>
         <xs:restriction base="TS_codJornada" />
+    </xs:simpleType>
+
+    <!-- Campo {dia} -->
+
+    <xs:simpleType name="TS_diaSemana">
+        <xs:annotation>
+            <xs:documentation>Informar o código indicativo do dia da semana a que se refere o início do horário de trabalho.</xs:documentation>
+            <xs:documentation>Validação: Se {tpJornada}(../../tpJornada) = [2, 7, 9, 12], deve ser igual a [1]. Se {tpJornada}(../../tpJornada) = [11], não pode ser informado o valor [1].</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>Dia variável</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Segunda-feira</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Terça-feira</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="4">
+                <xs:annotation>
+                    <xs:documentation>Quarta-feira</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="5">
+                <xs:annotation>
+                    <xs:documentation>Quinta-feira</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="6">
+                <xs:annotation>
+                    <xs:documentation>Sexta-feira</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="7">
+                <xs:annotation>
+                    <xs:documentation>Sábado</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="8">
+                <xs:annotation>
+                    <xs:documentation>Domingo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+        <!-- Campo {durJornada} -->
+
+    <xs:simpleType name="TS_durJornada">
+        <xs:annotation>
+            <xs:documentation>Preencher com a duração da jornada diária, em minutos. Devem ser consideradas as horas reduzidas noturnas, se houver.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {horFlex}(./horFlex) for informado.</xs:documentation>
+            <xs:documentation>Deve ser um número maior que 0 (zero).</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:integer">
+            <xs:minExclusive value="0" />
+            <xs:pattern value="\d{1,4}" />
+        </xs:restriction>
+    </xs:simpleType>
+ 
+    <!-- Campo {hrEntrada} -->
+
+    <xs:simpleType name="TS_hrEntrada">
+        <xs:annotation>
+            <xs:documentation>Preencher com a hora do início da jornada, no formato HHMM.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {horFlex}(./horFlex) não for informado.</xs:documentation>
+            <xs:documentation>Deve estar no intervalo entre [0000] e [2359], criticando inclusive a segunda parte do número, que indica os minutos, que deve ser menor ou igual a 59.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_hora" />
+    </xs:simpleType>
+ 
+    <!-- Campo {hrSaida} -->
+
+    <xs:simpleType name="TS_hrSaida">
+        <xs:annotation>
+            <xs:documentation>Preencher com a hora do término da jornada, no formato HHMM.</xs:documentation>
+            <xs:documentation>Se o campo for informado em horário menor ou igual a {hrEntrada}(./hrEntrada), será presumido que a jornada diária se encerrou no dia seguinte.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {horFlex}(./horFlex) não for informado.</xs:documentation>
+            <xs:documentation>Deve estar no intervalo entre [0000] e [2359], criticando inclusive a segunda parte do número, que indica os minutos, que deve ser menor ou igual a 59.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_hora" />
+    </xs:simpleType>
+
+    <!-- Campo {tpInterv} -->
+
+    <xs:simpleType name="TS_tpInterv">
+        <xs:annotation>
+            <xs:documentation>Preencher com o código do tipo de intervalo intrajornada.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>Intervalo em horário fixo</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Intervalo em horário móvel</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {iniInterv} -->
+
+    <xs:simpleType name="TS_iniInterv">
+        <xs:annotation>
+            <xs:documentation>Preencher com o horário de início do intervalo intrajornada, no formato HHMM. </xs:documentation>
+            <xs:documentation>Se o campo for informado em horário menor ou igual a {hrEntrada}(../../hrEntrada), será presumido que o intervalo intrajornada iniciou no dia seguinte.</xs:documentation>
+            <xs:documentation>Validação: Informação obrigatória e exclusiva se {tpInterv}(../tpInterv) = [1].</xs:documentation>
+            <xs:documentation>Deve estar no intervalo entre [0000] e [2359], criticando inclusive a segunda parte do número, que indica os minutos, que deve ser menor ou igual a 59.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="TS_hora" />
+    </xs:simpleType>
+
+    <!-- Campo {qtdInterv} -->
+
+    <xs:simpleType name="TS_qtdInterv">
+        <xs:annotation>
+            <xs:documentation>Informar a quantidade de intervalos, caso haja mais de um. </xs:documentation>
+            <xs:documentation>Validação: Não informar se {tpInterv}(../tpInterv) = [1].</xs:documentation>
+            <xs:documentation>Deve ser um número maior ou igual a 2 (dois).</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:minInclusive value="2" />
+            <xs:maxInclusive value="99" />
+            <xs:pattern value="\d{1,2}" />
+        </xs:restriction>
+    </xs:simpleType>
+
+    <!-- Campo {durInterv} -->
+
+    <xs:simpleType name="TS_durInterv">
+        <xs:annotation>
+            <xs:documentation>Preencher com a duração do intervalo intrajornada, em minutos. </xs:documentation>
+            <xs:documentation>Validação: Deve ser um número maior que 0 (zero).</xs:documentation>            
+        </xs:annotation>
+        <xs:restriction base="xs:integer">
+            <xs:minExclusive value="0" />
+            <xs:maxInclusive value="999 " />
+            <xs:pattern value="\d{1,3}" />
+        </xs:restriction>
     </xs:simpleType>
 
     <!-- Campo {codMotAfast} -->
