@@ -1036,7 +1036,7 @@
     <xs:complexType name="T_folgas">
         <xs:sequence>
             <xs:element name="qtdMedFolgas" type="TS_qtdMedFolgas" />
-            <xs:element name="tpDiaFolga" type="TS_tpDiaFolga" />
+            <xs:element name="tpDiaFolga" minOccurs="0" type="TS_tpDiaFolga" />
             <xs:element name="coincFolgaDom" type="TS_coincFolgaDom" />
             <xs:element name="indFolgaDom" minOccurs="0" type="TS_sim_nao">
                 <xs:annotation>
@@ -4785,7 +4785,8 @@
     <xs:simpleType name="TS_tpDiaFolga">
         <xs:annotation>
             <xs:documentation>Informar o código indicativo dos dias em que ocorrem as folgas.</xs:documentation>
-            <xs:documentation>Validação: Se {tpJornada}(../tpJornada) = [12], não pode ser informado o valor [1].</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {qtdMedFolgas}(./qtdMedFolgas) for maior que 0 (zero).</xs:documentation>
+            <xs:documentation>Se {tpJornada}(../tpJornada) = [12], não pode ser informado o valor [1].</xs:documentation>
         </xs:annotation>
         <xs:restriction base="xs:byte">
             <xs:enumeration value="1">
