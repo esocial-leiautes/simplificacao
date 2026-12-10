@@ -744,7 +744,6 @@
             <xs:element name="tmpParc" minOccurs="0" type="TS_tmpParc" />
             <xs:element name="horNoturno" minOccurs="0" type="TS_horNoturno" />
             <xs:element name="dscJorn" minOccurs="0" type="TS_dscJorn" />
-            <xs:element name="indAutAmpJor" minOccurs="0" type="TS_indAutAmpJor" />
             <xs:element name="indAutHorFlex" minOccurs="0" type="TS_indAutHorFlex" />
             <xs:element name="indAutCompDSR" minOccurs="0" type="TS_indAutCompDSR" />
             <xs:element name="indAutRedIntra" minOccurs="0" type="TS_indAutRedIntra" />
@@ -841,12 +840,6 @@
                     <xs:documentation>Se {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2027-XX-XX]:</xs:documentation>
                     <xs:documentation>a) o preenchimento é obrigatório se {tpRegJor}(../../infoRegimeTrab_infoCeletista_tpRegJor) = [1] e se ({tpJornada}(./tpJornada) = [7, 9] e o grupo {horarios}(./horarios) não for informado);</xs:documentation>
                     <xs:documentation>b) nos demais casos, o preenchimento é facultativo.</xs:documentation>
-                </xs:annotation>
-            </xs:element>
-            <xs:element name="indAutAmpJor" minOccurs="0" type="TS_indAutAmpJor">
-                <xs:annotation>
-                    <xs:documentation>Informar o código indicativo de existência de acordo autorizando ampliação da jornada diária durante o período de transição da EC 141/2026.</xs:documentation>
-                    <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {qtdHrsSem}(./qtdHrsSem) > [40] e se {dtAlteracao}(2206_altContratual_dtAlteracao) for igual ou posterior a [2027-XX-XX] e anterior a [2027-12-16].</xs:documentation>
                 </xs:annotation>
             </xs:element>
             <xs:element name="indAutHorFlex" minOccurs="0" type="TS_indAutHorFlex" />
@@ -4352,7 +4345,7 @@
         <xs:restriction base="TS_texto_999" />
     </xs:simpleType>
 
-    <!-- Valores dos campos {indAutAmpJor}, {indAutHorFlex}, {indAutCompDSR}, {indAutRedIntra}, {indAutAmpIntra}, {indAutFracIntra}, {indAut12x36} e {indAutAmpTIR} -->
+    <!-- Valores dos campos {indAutHorFlex}, {indAutCompDSR}, {indAutRedIntra}, {indAutAmpIntra}, {indAutFracIntra}, {indAut12x36} e {indAutAmpTIR} -->
 
     <xs:simpleType name="TS_codJornada">
         <xs:restriction base="xs:byte">
@@ -4387,16 +4380,6 @@
                 </xs:annotation>
             </xs:enumeration>
         </xs:restriction>
-    </xs:simpleType>
-
-    <!-- Campo {indAutAmpJor} -->
-
-    <xs:simpleType name="TS_indAutAmpJor">
-        <xs:annotation>
-            <xs:documentation>Informar o código indicativo de existência de autorização de ampliação da jornada diária durante o período de transição da EC 141/2026.</xs:documentation>
-            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {qtdHrsSem}(./qtdHrsSem) > [40] e se {dtAdm}(2200_vinculo_infoRegimeTrab_infoCeletista_dtAdm), {sucessaoVinc/dtTransf}(2200_vinculo_sucessaoVinc_dtTransf), {transfDom/dtTransf}(2200_vinculo_transfDom_dtTransf) ou {dtAltCPF}(2200_vinculo_mudancaCPF_dtAltCPF) (maior data entre elas) for igual ou posterior a [2027-XX-XX] e anterior a [2027-12-16].</xs:documentation>
-        </xs:annotation>
-        <xs:restriction base="TS_codJornada" />
     </xs:simpleType>
 
     <!-- Campo {indAutHorFlex} -->
