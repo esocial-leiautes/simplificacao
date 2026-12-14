@@ -1028,6 +1028,7 @@
                     <xs:documentation>Indicativo de concessão de folgas adicionais às do ciclo, exclusivamente para a coincidência periódica do DSR com o domingo.</xs:documentation>
                 </xs:annotation>
             </xs:element>
+            <xs:element name="perCoincDom" minOccurs="0" type="TS_perCoincDom" />
         </xs:sequence>
     </xs:complexType>
 
@@ -1044,7 +1045,12 @@
                     <xs:documentation>Validação: Preenchimento obrigatório se {coincFolgaDom}(./coincFolgaDom) = [2]. Não preencher nos demais casos.</xs:documentation>
                 </xs:annotation>
             </xs:element>
-            <xs:element name="perCoincDom" minOccurs="0" type="TS_perCoincDom" />
+            <xs:element name="perCoincDom" minOccurs="0" type="TS_perCoincDom">
+                <xs:annotation>
+                    <xs:documentation>Preencher com o código referente à coincidência periódica do DSR com domingo.</xs:documentation>
+                    <xs:documentation>Validação: Preenchimento obrigatório se {coincFolgaDom}(./coincFolgaDom) = [2]. Não preencher se {coincFolgaDom}(./coincFolgaDom) = [1, 3].</xs:documentation>
+                </xs:annotation>
+            </xs:element>
         </xs:sequence>
     </xs:complexType>
 
@@ -4764,6 +4770,47 @@
         </xs:restriction>
     </xs:simpleType>
 
+    <!-- Campos {perCoincDom} -->
+
+    <xs:simpleType name="TS_perCoincDom">
+        <xs:annotation>
+            <xs:documentation>Preencher com o código referente à coincidência periódica do DSR com domingo.</xs:documentation>
+            <xs:documentation>Validação: Preenchimento obrigatório e exclusivo se {indFolgaDom}(./indFolgaDom) for informado.</xs:documentation>
+        </xs:annotation>
+        <xs:restriction base="xs:byte">
+            <xs:enumeration value="1">
+                <xs:annotation>
+                    <xs:documentation>Coincide no máximo na 2ª semana</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="2">
+                <xs:annotation>
+                    <xs:documentation>Coincide no máximo na 3ª semana</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="3">
+                <xs:annotation>
+                    <xs:documentation>Coincide no máximo na 4ª semana</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="4">
+                <xs:annotation>
+                    <xs:documentation>Coincide uma vez por mês</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="5">
+                <xs:annotation>
+                    <xs:documentation>Outra coincidência</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+            <xs:enumeration value="6">
+                <xs:annotation>
+                    <xs:documentation>Coincidência variável</xs:documentation>
+                </xs:annotation>
+            </xs:enumeration>
+        </xs:restriction>
+    </xs:simpleType>
+
      <!-- Campo {qtdMedFolgas} -->
 
     <xs:simpleType name="TS_qtdMedFolgas">
@@ -4829,47 +4876,6 @@
             <xs:enumeration value="3">
                 <xs:annotation>
                     <xs:documentation>Nunca há folga no domingo</xs:documentation>
-                </xs:annotation>
-            </xs:enumeration>
-        </xs:restriction>
-    </xs:simpleType>
-
-    <!-- Campo {perCoincDom} -->
-
-    <xs:simpleType name="TS_perCoincDom">
-        <xs:annotation>
-            <xs:documentation>Preencher com o código referente à coincidência periódica do DSR com domingo.</xs:documentation>
-            <xs:documentation>Validação: Preenchimento obrigatório se {coincFolgaDom}(./coincFolgaDom) = [2]. Não preencher se {coincFolgaDom}(./coincFolgaDom) = [1, 3].</xs:documentation>
-        </xs:annotation>
-        <xs:restriction base="xs:byte">
-            <xs:enumeration value="1">
-                <xs:annotation>
-                    <xs:documentation>Coincide no máximo na 2ª semana</xs:documentation>
-                </xs:annotation>
-            </xs:enumeration>
-            <xs:enumeration value="2">
-                <xs:annotation>
-                    <xs:documentation>Coincide no máximo na 3ª semana</xs:documentation>
-                </xs:annotation>
-            </xs:enumeration>
-            <xs:enumeration value="3">
-                <xs:annotation>
-                    <xs:documentation>Coincide no máximo na 4ª semana</xs:documentation>
-                </xs:annotation>
-            </xs:enumeration>
-            <xs:enumeration value="4">
-                <xs:annotation>
-                    <xs:documentation>Coincide uma vez por mês</xs:documentation>
-                </xs:annotation>
-            </xs:enumeration>
-            <xs:enumeration value="5">
-                <xs:annotation>
-                    <xs:documentation>Outra coincidência</xs:documentation>
-                </xs:annotation>
-            </xs:enumeration>
-            <xs:enumeration value="6">
-                <xs:annotation>
-                    <xs:documentation>Coincidência variável</xs:documentation>
                 </xs:annotation>
             </xs:enumeration>
         </xs:restriction>
